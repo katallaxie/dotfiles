@@ -5,6 +5,9 @@
 
 - clean: ["~"]
 
+- create:
+    - ~/.ssh
+
 # See https://ohmyz.sh/
 - shell:
     - command: |
@@ -18,6 +21,7 @@
     - command: |
         git submodule update --init --recursive
       description: Update submodules
+    - [cp -n config/ssh_config ~/.ssh/config, Initialize SSH config]
 
 - link:
     # Alacritty:
@@ -59,12 +63,6 @@
     # Editors:
     ~/.editorconfig: config/editorconfig
     ~/.nanorc: config/nanorc
-
-    # SSH:
-    ~/.ssh/config:
-      path: config/ssh_config
-      force: true
-      create: true
 
     # GPG:
     ~/.gnupg/gpg-agent.conf:

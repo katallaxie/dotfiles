@@ -13,12 +13,6 @@
     # but most of people would need the same formulas.
     include: ["tap", "brew", "cask", "mas"]
 
-# Run update script
-- shell:
-    - command: ./scripts/update.sh
-      stdout: false
-      stderr: true
-
 # Reload zsh
 - shell:
     command: source ~/.zshrc
